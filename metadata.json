@@ -1,0 +1,6 @@
+{
+  "name": "Flow Gift Trace Simulator",
+  "description": "Interactive high-fidelity mockup for HelloTalk comment preview gift highlights, supporter rank, and fallback validation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
