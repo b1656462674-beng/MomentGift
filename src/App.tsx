@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { initialPosts } from './data';
 import { Post, GlobalConfig, Gift, Comment } from './types';
 import PhoneSimulator from './components/PhoneSimulator';
-import SettingsPanel from './components/SettingsPanel';
-import { Sparkles, Gift as GiftIcon, Heart, BookOpen, Layers, MessageCircle } from 'lucide-react';
 
 export default function App() {
   const [posts, setPosts] = useState<Post[]>(() => JSON.parse(JSON.stringify(initialPosts)));
@@ -163,102 +161,24 @@ export default function App() {
   }).length;
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col overflow-x-hidden">
-      
-      {/* Header Bar */}
-      <header className="border-b border-slate-800 bg-slate-950 px-6 py-4 shrink-0 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center space-x-3">
-          <div className="p-2 bg-indigo-600 rounded-xl text-white shadow-lg shadow-indigo-600/30 animate-pulse">
-            <GiftIcon className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <h1 className="font-extrabold text-lg tracking-tight text-white">
-                {config.currentLanguage === 'zh' ? 'Flow 礼物痕迹外显模拟器' : 'Flow Gift Trace Simulator'}
-              </h1>
-              <span className="bg-[#FF006E]/10 text-[#FF006E] text-[10px] px-2 py-0.5 rounded-full font-bold">
-                PROTOTYPE
-              </span>
-            </div>
-            <p className="text-xs text-slate-400">
-              {config.currentLanguage === 'zh' 
-                ? '高保真还原帖子列表卡片第一行展示礼物痕迹、Top支持者计算、有效/失效候补机制' 
-                : 'High-fidelity mockup for HelloTalk comment preview gift highlights, supporter rank, and fallback validation.'}
-            </p>
-          </div>
-        </div>
-
-        {/* Dynamic Stats Badges */}
-        <div className="flex flex-wrap gap-2.5">
-          <div className="bg-slate-900 border border-slate-800 px-3.5 py-1.5 rounded-xl text-xs flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
-            <span className="text-slate-400">{config.currentLanguage === 'zh' ? '总开关:' : 'Master Switch:'}</span>
-            <span className={`font-bold ${config.masterSwitch ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {config.masterSwitch ? 'ON' : 'OFF'}
-            </span>
-          </div>
-
-          <div className="bg-slate-900 border border-slate-800 px-3.5 py-1.5 rounded-xl text-xs flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span className="text-slate-400">{config.currentLanguage === 'zh' ? '当前Tab局部开关:' : 'Current Tab Switch:'}</span>
-            <span className={`font-bold ${config.tabConfigs[currentTab] ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {config.tabConfigs[currentTab] ? 'ON' : 'OFF'}
-            </span>
-          </div>
-
-          <div className="bg-slate-900 border border-slate-800 px-3.5 py-1.5 rounded-xl text-xs flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce"></span>
-            <span className="text-slate-400">{config.currentLanguage === 'zh' ? '当前外显帖子数:' : 'Visible Traces:'}</span>
-            <span className="font-bold text-amber-400 font-mono">
-              {totalDisplayingGifts} / {posts.length}
-            </span>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Responsive Grid Layout */}
-      <main className="flex-1 w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 flex flex-col lg:flex-row gap-6 items-stretch overflow-hidden">
-        
-        {/* Left Column: Phone Simulator Frame */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-2 rounded-3xl bg-slate-950/40 border border-slate-800/40 shadow-inner min-h-[600px]">
-          <PhoneSimulator
-            posts={posts}
-            config={config}
-            onSendGift={handleSendGift}
-            onAddComment={handleAddComment}
-            onToggleFollow={handleToggleFollow}
-            onRefreshData={handleResetPosts}
-            currentTab={currentTab}
-            setCurrentTab={setCurrentTab}
-            viewPostId={viewPostId}
-            setViewPostId={setViewPostId}
-            showGiftListOnDetail={showGiftListOnDetail}
-            setShowGiftListOnDetail={setShowGiftListOnDetail}
-          />
-        </div>
-
-        {/* Right Column: Settings Panel Console */}
-        <div className="w-full lg:w-1/2 flex flex-col">
-          <SettingsPanel
-            config={config}
-            onChangeConfig={setConfig}
-            posts={posts}
-            onSetGiftValidity={handleSetGiftValidity}
-            onClearGifts={handleClearGifts}
-            onResetPosts={handleResetPosts}
-            currentTab={currentTab}
-          />
-        </div>
-      </main>
-
-      {/* Footer / Dev notes */}
-      <footer className="border-t border-slate-800 bg-slate-950 py-3.5 px-6 text-center text-xs text-slate-500 shrink-0">
-        <p>
-          {config.currentLanguage === 'zh' 
-            ? 'HelloTalk Client Mockup Applet © 2026. 交互式条件过滤器已全面配平，支持随时重置、极简送礼测试。' 
-            : 'HelloTalk Client Mockup Applet © 2026. Interactive conditional filter is fully balanced, supports instant reset and quick gift tests.'}
-        </p>
-      </footer>
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col items-center justify-center p-4 overflow-hidden">
+      {/* Centered Phone Simulator Container */}
+      <div className="w-full max-w-md h-full max-h-[92vh] flex items-center justify-center">
+        <PhoneSimulator
+          posts={posts}
+          config={config}
+          onSendGift={handleSendGift}
+          onAddComment={handleAddComment}
+          onToggleFollow={handleToggleFollow}
+          onRefreshData={handleResetPosts}
+          currentTab={currentTab}
+          setCurrentTab={setCurrentTab}
+          viewPostId={viewPostId}
+          setViewPostId={setViewPostId}
+          showGiftListOnDetail={showGiftListOnDetail}
+          setShowGiftListOnDetail={setShowGiftListOnDetail}
+        />
+      </div>
     </div>
   );
 }
